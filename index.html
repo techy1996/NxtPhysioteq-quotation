@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Quotation — Nxt Physioteq Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:     #0f1923;
+    --paper:   #faf9f6;
+    --cream:   #f0ede4;
+    --gold:    #b8933f;
+    --gold-lt: #e8d49a;
+    --rule:    #d4cfc5;
+    --teal:    #1a5c6b;
+    --teal-lt: #d4eaee;
+    --red:     #c0392b;
+    --muted:   #6b6560;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--paper); color:var(--ink); font-size:14px; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; background:#fff; box-shadow:0 4px 40px rgba(0,0,0,.1); }
+
+  /* HEADER */
+  .header { background:var(--ink); color:#fff; padding:48px 60px 40px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-60px; right:-60px; width:280px; height:280px; border-radius:50%; background:var(--gold); opacity:.08; }
+  .header::after  { content:''; position:absolute; bottom:-80px; left:120px; width:200px; height:200px; border-radius:50%; background:var(--teal); opacity:.12; }
+  .header-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:36px; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .brand-icon { width:48px; height:48px; background:var(--gold); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+  .brand-name { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:#fff; line-height:1.2; }
+  .brand-sub  { font-size:11px; color:var(--gold-lt); letter-spacing:.08em; text-transform:uppercase; }
+  .quote-meta { text-align:right; }
+  .quote-label  { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:3px; }
+  .quote-number { font-family:'DM Mono',monospace; font-size:16px; color:var(--gold-lt); font-weight:500; }
+  .quote-date   { font-size:12px; color:rgba(255,255,255,.6); margin-top:4px; }
+  .header-title    { font-family:'Playfair Display',serif; font-size:38px; font-weight:700; line-height:1.15; color:#fff; margin-bottom:6px; }
+  .header-subtitle { font-size:14px; color:rgba(255,255,255,.6); font-weight:300; }
+
+  /* PARTIES */
+  .parties { background:var(--cream); border-bottom:1px solid var(--rule); display:grid; grid-template-columns:1fr 48px 1fr; align-items:center; padding:28px 60px; }
+  .party-label  { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .party-name   { font-family:'Playfair Display',serif; font-size:17px; font-weight:600; color:var(--ink); }
+  .party-detail { font-size:12px; color:var(--muted); margin-top:2px; }
+  .arrow-divider { display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:20px; }
+
+  /* VALIDITY */
+  .validity-bar { background:var(--teal); color:#fff; padding:11px 60px; display:flex; align-items:center; gap:10px; font-size:12px; }
+  .validity-bar strong { font-weight:600; }
+  .validity-bar .dot { width:5px; height:5px; background:var(--gold-lt); border-radius:50%; }
+
+  /* BODY */
+  .body { padding:48px 60px; }
+
+  /* SECTION */
+  .section-label { display:flex; align-items:center; gap:12px; margin-bottom:20px; margin-top:40px; }
+  .section-label:first-child { margin-top:0; }
+  .section-num   { width:30px; height:30px; background:var(--ink); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:12px; font-weight:500; flex-shrink:0; }
+  .section-title { font-family:'Playfair Display',serif; font-size:20px; font-weight:600; color:var(--ink); }
+  .section-rule  { flex:1; height:1px; background:var(--rule); }
+
+  /* PRODUCT CARD */
+  .product-card { border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin-bottom:24px; }
+  .product-header { background:var(--cream); padding:18px 24px; display:flex; align-items:center; gap:14px; border-bottom:1px solid var(--rule); }
+  .product-icon { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .icon-teal { background:var(--teal-lt); }
+  .icon-gold { background:#f5e9cb; }
+  .icon-ink  { background:#e8edf2; }
+  .product-title { font-family:'Playfair Display',serif; font-size:16px; font-weight:600; color:var(--ink); }
+  .product-tag { margin-left:auto; background:var(--ink); color:#fff; font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:20px; }
+  .tag-web { background:var(--teal); }
+  .tag-hr  { background:var(--gold); color:var(--ink); }
+
+  /* FEATURE TABLE — no price column */
+  .feature-table { width:100%; border-collapse:collapse; }
+  .feature-table th { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500; padding:12px 16px; background:#fafaf9; border-bottom:1px solid var(--rule); border-top:1px solid var(--rule); text-align:left; }
+  .feature-table td { padding:11px 16px; border-bottom:1px solid #f0ede4; font-size:13px; vertical-align:top; }
+  .feature-table tr:last-child td { border-bottom:none; }
+  .feature-name { font-weight:500; color:var(--ink); display:block; }
+  .feature-desc { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .check { color:var(--teal); font-size:13px; }
+
+  /* INVESTMENT SUMMARY */
+  .pricing-box { border:2px solid var(--ink); border-radius:10px; overflow:hidden; margin-top:0; }
+  .pricing-box-header { background:var(--ink); color:#fff; padding:14px 24px; font-family:'Playfair Display',serif; font-size:16px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .price-row { display:flex; justify-content:space-between; align-items:center; padding:13px 24px; border-bottom:1px solid var(--rule); font-size:13px; }
+  .price-row:last-child { border-bottom:none; }
+  .price-val { font-family:'DM Mono',monospace; font-size:14px; }
+  .price-note { font-size:11px; color:var(--muted); margin-top:2px; display:block; }
+  .bundle-label { font-size:12px; color:var(--teal); font-style:italic; }
+  .price-row.total { background:var(--cream); font-weight:600; font-size:15px; padding:18px 24px; border-top:2px solid var(--ink); }
+  .price-row.total .price-val { font-family:'DM Mono',monospace; font-size:22px; font-weight:600; color:var(--teal); }
+
+  /* PAYMENT SCHEDULE */
+  .payment-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px; }
+  .payment-step { border:1px solid var(--rule); border-radius:10px; padding:18px; position:relative; background:#fff; }
+  .payment-step::before { content:attr(data-step); position:absolute; top:-10px; left:16px; background:var(--gold); color:var(--ink); font-size:10px; font-weight:700; font-family:'DM Mono',monospace; padding:2px 8px; border-radius:20px; letter-spacing:.05em; }
+  .step-title { font-weight:600; font-size:13px; color:var(--ink); margin-bottom:4px; }
+  .step-when  { font-size:11px; color:var(--muted); margin-bottom:10px; }
+  .step-pct   { font-family:'DM Mono',monospace; font-size:26px; font-weight:600; color:var(--teal); }
+
+  /* TIMELINE */
+  .timeline { margin-top:20px; }
+  .tl-item { display:grid; grid-template-columns:90px 20px 1fr; gap:0 16px; }
+  .tl-week { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); text-align:right; padding-top:14px; }
+  .tl-line { display:flex; flex-direction:column; align-items:center; }
+  .tl-dot  { width:14px; height:14px; border-radius:50%; border:2.5px solid var(--teal); background:#fff; flex-shrink:0; margin-top:12px; position:relative; z-index:1; }
+  .tl-dot.filled { background:var(--teal); }
+  .tl-connector { width:2px; flex:1; background:var(--rule); min-height:20px; }
+  .tl-item:last-child .tl-connector { display:none; }
+  .tl-content { padding:10px 0 24px; }
+  .tl-phase { font-weight:600; font-size:13px; color:var(--ink); margin-bottom:3px; }
+  .tl-deliverables { font-size:12px; color:var(--muted); }
+  .tl-tag { display:inline-block; font-size:10px; padding:2px 8px; border-radius:20px; margin-left:6px; font-weight:500; letter-spacing:.04em; }
+  .tl-tag.hms { background:var(--teal-lt); color:var(--teal); }
+  .tl-tag.web { background:#f5e9cb; color:#7a5a1a; }
+  .tl-tag.hr  { background:#eaf0f4; color:#2d5a7b; }
+  .tl-tag.all { background:#f0ede4; color:var(--muted); }
+
+  /* TERMS */
+  .terms-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+  .term-full  { grid-column:1/-1; }
+  .term-item { display:flex; gap:12px; align-items:flex-start; padding:16px; background:var(--cream); border-radius:8px; border-left:3px solid var(--rule); }
+  .term-icon  { font-size:18px; flex-shrink:0; margin-top:1px; }
+  .term-title { font-weight:600; font-size:13px; color:var(--ink); margin-bottom:3px; }
+  .term-desc  { font-size:12px; color:var(--muted); line-height:1.5; }
+
+  /* NOTE */
+  .notice { background:#fff8e6; border:1px solid var(--gold-lt); border-left:3px solid var(--gold); border-radius:8px; padding:14px 18px; margin-top:20px; font-size:12px; color:#6b4e00; display:flex; gap:10px; align-items:flex-start; }
+
+  /* FOOTER */
+  .footer { background:var(--ink); color:rgba(255,255,255,.5); padding:24px 60px; display:flex; justify-content:space-between; align-items:center; font-size:11px; }
+  .footer strong { color:var(--gold-lt); }
+
+  @media print {
+    body { background:#fff; }
+    .page { box-shadow:none; max-width:100%; }
+    @page { margin:0; size:A4; }
+    .payment-grid, .product-card { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">💻</div>
+        <div>
+          <!--<div class="brand-name">YourCompany Technologies</div> -->
+          <div class="brand-sub">Custom Software Development</div>
+        </div>
+      </div>
+      <div class="quote-meta">
+        <div class="quote-label">Quotation No.</div>
+        <div class="quote-number">QT-2026-16-0001</div>
+        <div class="quote-date">Date: February 16, 2026</div>
+      </div>
+    </div>
+    <div class="header-title">Software Development<br>Quotation</div>
+    <div class="header-subtitle">Three-module solution for healthcare practice management</div>
+  </div>
+
+  <!-- PARTIES -->
+  <div class="parties">
+    <div>
+      <div class="party-label">Prepared by</div>
+      <div class="party-name">Irfan</div>
+
+    </div>
+    <div class="arrow-divider">→</div>
+    <div>
+      <div class="party-label">Prepared for</div>
+      <div class="party-name">Nxt Physioteq Hospital</div>
+      <div class="party-detail">Client Contact · clinic@email.com</div>
+      <div class="party-detail">Karimnagar, Telangana</div>
+    </div>
+  </div>
+
+  <!-- VALIDITY -->
+  <div class="validity-bar">
+    <span>⏱</span>
+    <span>This quotation is valid for <strong>30 days</strong> from the date of issue.</span>
+    <div class="dot"></div>
+    <span>GST applicable as per government norms.</span>
+    <div class="dot"></div>
+    <span>All prices in <strong>Indian Rupees (₹)</strong>.</span>
+  </div>
+
+  <div class="body">
+
+    <!-- 01 HMS -->
+    <div class="section-label">
+      <div class="section-num">01</div>
+      <div class="section-title">Hospital Management System (HMS)</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-icon icon-teal">🏥</div>
+        <div>
+          <div class="product-title">PhysioHealth HMS — Desktop/Web Application</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">ASP.NET Core 8 MVC · SQL Server · Role-based multi-user</div>
+        </div>
+        <div class="product-tag">under Development</div>
+      </div>
+      <table class="feature-table">
+        <thead><tr><th style="width:36px"></th><th>Module / Feature</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Patient Management</span><span class="feature-desc">Registration, Aadhaar KYC, medical history, case files</span></td><td style="font-size:12px;color:var(--muted)">Complete CRUD with search &amp; pagination</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Appointment Scheduling</span><span class="feature-desc">Calendar view, reschedule, status management, doctor filters</span></td><td style="font-size:12px;color:var(--muted)">Real-time slot management with conflict detection</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Billing &amp; Invoicing</span><span class="feature-desc">Service-wise invoices, multi-payment modes, refunds, discounts</span></td><td style="font-size:12px;color:var(--muted)">UPI · Cash · Card · Bank Transfer</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Clinical / SOAP Notes</span><span class="feature-desc">Doctor consultation workflow, case studies, treatment plans</span></td><td style="font-size:12px;color:var(--muted)">Doctor-only access, session tracking</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Role-Based Access</span><span class="feature-desc">Admin · Physiotherapist · Receptionist dashboards</span></td><td style="font-size:12px;color:var(--muted)">Granular permission controls per role</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Financial Reports</span><span class="feature-desc">Revenue, collections, refunds, service-wise breakdown</span></td><td style="font-size:12px;color:var(--muted)">Filterable date-range with net revenue calculation</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Responsive Mobile UI</span><span class="feature-desc">Offcanvas sidebar, touch-friendly, works on phone &amp; tablet</span></td><td style="font-size:12px;color:var(--muted)">Bootstrap 5, DataTables with pagination</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Database </span><td style="font-size:12px;color:var(--muted)">SQL Server </td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 02 WEBSITE -->
+    <div class="section-label">
+      <div class="section-num">02</div>
+      <div class="section-title">Website with Online Appointment Booking</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-icon icon-gold">🌐</div>
+        <div>
+          <div class="product-title">Public Website — Online Appointment Portal</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Responsive website · Integrated with HMS backend · Patient self-service</div>
+        </div>
+        <div class="product-tag tag-web">New Development</div>
+      </div>
+      <table class="feature-table">
+        <thead><tr><th style="width:36px"></th><th>Module / Feature</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Homepage &amp; About</span><span class="feature-desc">Clinic intro, services showcase, doctor profiles, gallery</span></td><td style="font-size:12px;color:var(--muted)">responsive design</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Online Appointment Booking</span><span class="feature-desc">Date / doctor / slot picker, patient form</span></td><td style="font-size:12px;color:var(--muted)">Appointment booking</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Admin Integration Dashboard</span><span class="feature-desc">Online bookings appear in HMS appointment list automatically</span></td><td style="font-size:12px;color:var(--muted)">Seamless sync with existing HMS database</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Contact / Enquiry </span><span class="feature-desc">Enquiry form,</span></td><td style="font-size:12px;color:var(--muted)">Leads captured in HMS panel</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Deployment &amp; SSL Setup</span><span class="feature-desc">Hosting configuration, domain linking, SSL certificate</span></td><td style="font-size:12px;color:var(--muted)">One-time setup — hosting cost excluded (As per the Requirement)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 03 EMS -->
+    <div class="section-label">
+      <div class="section-num">03</div>
+      <div class="section-title">Employee Management System (EMS)</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-icon icon-ink">👥</div>
+        <div>
+          <div class="product-title">Hospital HR &amp; Employee Management — Full Lifecycle</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Onboarding · Attendance · Payroll · Leave · Offboarding · Compliance</div>
+        </div>
+        <div class="product-tag tag-hr">New Development</div>
+      </div>
+      <table class="feature-table">
+        <thead><tr><th style="width:36px"></th><th>Module / Feature</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Employee Onboarding</span><span class="feature-desc">Digital joining forms, document uploads, offer letters, asset assignment</span></td><td style="font-size:12px;color:var(--muted)">Aadhaar / PAN  checklist</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Employee Profiles &amp; Directory</span><span class="feature-desc">Designation, department, reporting manager, contact, photo</span></td><td style="font-size:12px;color:var(--muted)"> view with search &amp; filters</td></tr>
+          <tr><td><span class="">✓</span></td><td><span class="feature-name">Attendance &amp; Shift Management</span><span class="feature-desc">Daily attendance, shift scheduling, </span></td><td style="font-size:12px;color:var(--muted)">Attendance management</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Leave Management</span><span class="feature-desc">application, approval  balance</span></td><td style="font-size:12px;color:var(--muted)">approval chain</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Payroll Processing</span><span class="feature-desc">Salary structure, CTC breakup, PF / ESI / TDS deductions, payslips</span></td><td style="font-size:12px;color:var(--muted)">Monthly PDF payslips</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Offboarding Workflow</span><span class="feature-desc">Resignation / termination, asset return, clearance, FnF</span></td><td style="font-size:12px;color:var(--muted)">Full &amp; Final settlement calculation</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">Documents &amp; Compliance</span><span class="feature-desc">Appointment letters,  warning letters</span></td><td style="font-size:12px;color:var(--muted)">Digital document  per employee</td></tr>
+          <tr><td><span class="check">✓</span></td><td><span class="feature-name">HR Reports &amp; Analytics</span><span class="feature-desc">Headcount, attrition, attendance summary, payroll summary</span></td><td style="font-size:12px;color:var(--muted)"> Reports</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 04 INVESTMENT SUMMARY -->
+    <div class="section-label">
+      <div class="section-num">04</div>
+      <div class="section-title">Investment Summary</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="pricing-box">
+      <div class="pricing-box-header">💰 &nbsp;Investment Summary</div>
+      <div class="price-row">
+        <div><span>🏥 Hospital Management System (HMS)</span><span class="price-note">Complete practice management — already developed</span></div>
+        <span class="bundle-label">Included in bundle</span>
+      </div>
+      <div class="price-row">
+        <div><span>🌐 Website + Online Appointment Portal</span><span class="price-note">Patient-facing website with booking &amp; online appointments</span></div>
+        <span class="bundle-label">Included in bundle</span>
+      </div>
+      <div class="price-row">
+        <div><span>👥 Employee Management System (EMS)</span><span class="price-note">Full HR lifecycle — onboarding to offboarding</span></div>
+        <span class="bundle-label">Included in bundle</span>
+      </div>
+      <div class="price-row total">
+        <div>
+          Total Bundle Price
+          <span class="price-note">All three modules together — high level estimation</span>
+        </div>
+        <span class="price-val">₹3,00,000</span>
+      </div>
+    </div>
+
+    <div class="notice">
+      <span>ℹ️</span>
+      <div><strong>Note:</strong> The quoted amount of ₹3,00,000 is a <strong>high level estimation</strong> for all three modules as a bundle. Final pricing will be confirmed after detailed requirement discussion and scope sign-off. Annual maintenance (AMC), hosting, domain, third-party API subscriptions, and GST @18% are additional.</div>
+    </div>
+
+    <!-- 05 PAYMENT SCHEDULE -->
+    <div class="section-label">
+      <div class="section-num">05</div>
+      <div class="section-title">Payment Schedule</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="payment-grid">
+      <div class="payment-step" data-step="MILESTONE 1">
+        <div class="step-title">Advance / Project Kickoff</div>
+        <div class="step-when">Due on agreement signing</div>
+        <div class="step-pct">40%</div>
+      </div>
+      <div class="payment-step" data-step="MILESTONE 2">
+        <div class="step-title">Development Completion</div>
+        <div class="step-when">On UAT demo &amp; approval</div>
+        <div class="step-pct">40%</div>
+      </div>
+      <div class="payment-step" data-step="MILESTONE 3">
+        <div class="step-title">Go-Live &amp; Handover</div>
+        <div class="step-when">On production deployment</div>
+        <div class="step-pct">20%</div>
+      </div>
+    </div>
+
+    <!-- 06 TIMELINE -->
+    <div class="section-label">
+      <div class="section-num">06</div>
+      <div class="section-title">Estimated Delivery Timeline</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-week">Week 1–2</div>
+        <div class="tl-line"><div class="tl-dot filled"></div><div class="tl-connector"></div></div>
+        <div class="tl-content"><div class="tl-phase">Project Kickoff &amp; Requirement Sign-off <span class="tl-tag all">All Modules</span></div><div class="tl-deliverables">Requirement doc, wireframes, DB schema, environment setup</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Week 1–4</div>
+        <div class="tl-line"><div class="tl-dot filled"></div><div class="tl-connector"></div></div>
+        <div class="tl-content"><div class="tl-phase">HMS Delivery <span class="tl-tag hms">HMS</span></div><div class="tl-deliverables">Already developed — customisation, UAT, training &amp; deployment</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Week 3–8</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content"><div class="tl-phase">Website Development <span class="tl-tag web">Website</span></div><div class="tl-deliverables">UI design, booking engine, appointment portal, HMS sync</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Week 4–12</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content"><div class="tl-phase">EMS Development <span class="tl-tag hr">EMS</span></div><div class="tl-deliverables">Onboarding, attendance, leave, payroll, offboarding modules</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Week 12–14</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content"><div class="tl-phase">UAT, Staff Training &amp; Go-Live <span class="tl-tag all">All Modules</span></div><div class="tl-deliverables">User acceptance testing, staff walkthrough, production deployment, source code handover</div></div>
+      </div>
+    </div>
+
+    <!-- 07 TERMS -->
+    <div class="section-label">
+      <div class="section-num">07</div>
+      <div class="section-title">Terms &amp; Conditions</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="terms-grid">
+      <div class="term-item">
+        <div class="term-icon">📅</div>
+        <div><div class="term-title">Validity</div><div class="term-desc">This quotation is valid for 30 days from Feb 16, 2026. Pricing is subject to revision after expiry.</div></div>
+      </div>
+      <div class="term-item">
+        <div class="term-icon">🔄</div>
+        <div><div class="term-title">Change Requests</div><div class="term-desc"> Additional changes billed at ₹1,500/hour.</div></div>
+      </div>
+      <div class="term-item">
+        <div class="term-icon">🔒</div>
+        <div><div class="term-title">Source Code &amp; IP</div><div class="term-desc">Full source code ownership transferred to client upon final payment clearance. Code Cannot be sold to other. If using for other hospital a nominal setup will be charged (No other Charges -only setup charges)</div></div>
+      </div>
+      <div class="term-item">
+        <div class="term-icon">🛡️</div>
+        <div><div class="term-title">Support &amp; Warranty</div><div class="term-desc">To be finalised as per discussion with client.</div></div>
+      </div>
+      <div class="term-item term-full">
+        <div class="term-icon">🚫</div>
+        <div><div class="term-title">Exclusions</div><div class="term-desc">Hosting, domain, SSL, SMS credits, payment gateway fees, and third-party API costs are excluded and will be billed separately.</div></div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  
+</div>
+</body>
+</html>
